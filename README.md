@@ -1,23 +1,6 @@
 # steam-AppID-Badge
 这是我的第一个项目,能在steam游戏名字右侧直接显示能复制的appid.
 
-**1.8.1**（本次修复）
-
-- 修复「徽标与游戏名同字号」开启后看起来没变化
-- 字号改为实测游戏名渲染字号（`getComputedStyle`，往上多看两级取最大），行内 `!important` 写入
-- 设置读取改为每次对比 localStorage 原文，跨上下文改设置也能跟上
-- 监听同源 `storage` 事件，设置面板同步刷新
-- 新增排错属性 `data-appid-badge-font`，记录量到的字号
-- 修正新建徽标 "先套样式后挂载" 量不到字号的问题
-- 
-**v1.8.0**（本次）
-
-- 新增设置项「徽标与游戏名同字号」，可在 11px 小胶囊与跟随游戏名字号之间切换
-- 同字号模式下 `padding` / `border-radius` / `margin-left` 改用 `em`，`vertical-align: baseline`、`font-family: inherit`，随名字字号等比缩放
-- 切换即时生效：`<html>` 上的 `data-appid-badge-match-name` 驱动 CSS 规则，同时写行内样式双保险
-- 新建徽标、换游戏重建、React 重渲染补回，都会保持当前模式
-- README / CHANGELOG 同步
-
 **v1.7.0**
 
 - 复制方式由双击改回单击
