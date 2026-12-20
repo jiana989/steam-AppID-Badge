@@ -1,0 +1,51 @@
+/* AppID 徽标：字号 = 游戏名字号（行内 !important 由 content.js 写），其余尺寸都用 em 跟随缩放 */
+
+.steam-appid-badge {
+	display: inline-block;
+	margin-left: 0.4em;
+	padding: 0.08em 0.5em;
+	border-radius: 0.25em;
+	border: 1px solid rgba(102, 192, 244, 0.45);
+	background: rgba(102, 192, 244, 0.16);
+	color: #c9dff0;
+	font-family: inherit;
+	font-size: 1em;
+	font-style: normal;
+	font-weight: inherit;
+	line-height: 1.2;
+	letter-spacing: normal;
+	vertical-align: baseline;
+	white-space: nowrap;
+	cursor: copy;
+	/* Steam 页面整体禁了选中，这里强行打开，方便拖选/复制 */
+	pointer-events: auto !important;
+	user-select: text !important;
+	-webkit-user-select: text !important;
+	-webkit-user-drag: none;
+	transition: background 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+
+/* 顺着名字一起拖选也行（"Half-Life 730" 整段复制） */
+[data-steam-appid-host] {
+	user-select: text;
+	-webkit-user-select: text;
+}
+
+.steam-appid-badge:hover {
+	background: rgba(102, 192, 244, 0.3);
+	border-color: rgba(102, 192, 244, 0.75);
+	color: #e8f4fd;
+}
+
+.steam-appid-badge[data-copied] {
+	background: rgba(120, 200, 140, 0.3);
+	border-color: rgba(120, 200, 140, 0.65);
+	color: #e2f7e6;
+	cursor: default;
+}
+
+/* 排错：命中的元素画橙色虚线框 */
+html[data-steam-appid-debug] [data-steam-appid-host] {
+	outline: 2px dashed #f5a623 !important;
+	outline-offset: 2px;
+}
